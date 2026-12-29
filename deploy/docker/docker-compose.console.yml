@@ -1,0 +1,9 @@
+services:
+  console:
+    build:
+      context: ..
+      dockerfile: deploy/docker/Dockerfile.console
+    container_name: greaterwms-console
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
