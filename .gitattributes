@@ -14,3 +14,7 @@
 *.xlsx binary
 *.db binary
 *.sqlite3 binary
+
+# Windows 批处理固定以 CRLF 检出（cmd.exe 对 LF-only 的 label/goto 不可靠）
+*.bat text eol=crlf
+*.cmd text eol=crlf
