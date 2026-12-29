@@ -38,4 +38,14 @@ jobs:
         pip install pyflakes
 
     - name: Run full test gate (docs consistency, domain tests, pyflakes, migrations, Django tests)
-      run: sh scripts/run-tests.sh
+      run: |
+        if ! sh scripts/run-tests.sh > /tmp/gate.log 2>&1; then
+          grep -nE "FAIL:|ERROR:|Traceback|AssertionError|RESULT=|FAILED|mismatch" /tmp/gate.log | tail -25 | while IFS= read -r line; do
+            printf '::error::%s\n' "$line"
+          done
+          tail -30 /tmp/gate.log | while IFS= read -r line; do
+            printf '::error::%s\n' "$line"
+          done
+          exit 1
+        fi
+        tail -3 /tmp/gate.log
